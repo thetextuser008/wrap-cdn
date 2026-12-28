@@ -88,11 +88,6 @@ if [ -z "$NEW_IP" ] || [ "$NEW_IP" = "$OLD_IP" ]; then
   PROXY_IP=$(curl -s --socks5 127.0.0.1:40000 --connect-timeout 5 https://api.ipify.org || echo "")
   if [ -n "$PROXY_IP" ] && [ "$PROXY_IP" != "$OLD_IP" ]; then
     echo "✅ SOCKS5 proxy active on 127.0.0.1:40000 (IP: $PROXY_IP)"
-    if [ -n "${GITHUB_ENV:-}" ]; then
-      echo "HTTP_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
-      echo "HTTPS_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
-      echo "ALL_PROXY=socks5://127.0.0.1:40000" >> "$GITHUB_ENV"
-    fi
     export HTTP_PROXY="socks5://127.0.0.1:40000"
     export HTTPS_PROXY="socks5://127.0.0.1:40000"
     export ALL_PROXY="socks5://127.0.0.1:40000"
